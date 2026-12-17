@@ -1,57 +1,48 @@
-# HAVAL M6 Pro Community Firmware
+# HAVAL M6 Pro — проект альтернативной прошивки
 
-This repository is for developing a compatible custom firmware for HAVAL M6 Pro vehicles with a 10-inch head unit.
+Сообщество по исследованию и разработке ПО для головного устройства HAVAL M6 Pro с экраном 10 дюймов. Вся документация проекта ведётся на русском языке.
 
-## Current status
+> **Статус:** готового образа прошивки пока нет. Не устанавливайте файлы из этого репозитория в автомобиль, пока конкретная аппаратная ревизия не подтверждена и образ не прошёл проверку.
 
-**No firmware image is included yet.** A complete, vehicle-specific firmware package and verified hardware compatibility data are required before flashing.
+## Цель
 
-## Planned features
+Подготовить русифицированный и проверяемый проект прошивки/доработок для HAVAL M6 Pro. Сначала устанавливаем точную платформу и способ восстановления, затем разрабатываем и проверяем функции по одной.
 
-- Expanded launcher and application menu
-- Wi-Fi controls in menu and quick panel
-- User-selectable wallpapers
-- Weather and vehicle sensor widgets
-- Steering-wheel shortcut actions
-- DTS/equalizer integration
-- Engine, transmission oil, and other CAN-supported sensors
-- Preinstalled Yandex Music, Yandex Navigator, RuStore, Android Auto, CarPlay, and online TV
-- Dynamic rear-camera guide lines
-- `К дилеру` factory-style restore flow
+Планируемые возможности:
 
-## What cannot be added in firmware
+- расширенное меню приложений и быстрый доступ к Wi‑Fi;
+- выбор обоев и виджеты;
+- отображение автомобильных параметров, если их достоверно предоставляет CAN-шина;
+- назначение дополнительных действий на кнопки руля;
+- настройки звука и эквалайзер — только в рамках возможностей аудиотракта устройства;
+- установка совместимых приложений пользователем;
+- возврат к штатному интерфейсу;
+- динамические линии камеры — если это поддерживают камера, блок и штатный видеотракт.
 
-Physical RAM is hardware-defined. A firmware image cannot change 2 GB RAM into 23 GB. It can only expose or resize valid storage partitions in a compatible image.
+Это список целей, а не заявление о реализованных функциях. Android Auto, CarPlay, DTS и сторонние сервисы могут требовать лицензии, совместимого оборудования или официальных приложений; они не включаются в проект автоматически.
 
-## Required before development
+## О памяти
 
-1. Exact head-unit hardware model and year.
-2. SOC, MCU, Android build, firmware build number, bootloader status, and partition map.
-3. Factory firmware dump for the exact hardware revision.
-4. CAN bus documentation or verified CAN-ID capture.
-5. Verified recovery method and original backup.
+Указанные в сторонних инструкциях «2 → 23 ГБ» нельзя считать увеличением физической оперативной памяти без проверки метода. Это может относиться к внутреннему хранилищу, разделам, виртуальной памяти или показанию конкретной утилиты. Прошивка не добавляет микросхеме RAM физическую ёмкость. В этом проекте метод будет описан только после изучения первоисточника и проверки на точной аппаратной версии.
 
-Never flash an image without a vehicle-specific compatibility check and a known recovery path.
+## Что нужно для начала
 
-## Flashing policy
+1. Год выпуска автомобиля и точная модель/маркировка головного устройства.
+2. Фото экрана «О системе»: модель, версия Android, номер сборки, версия ПО/MCU и сведения о памяти.
+3. Оригинальный образ или полный дамп именно этой аппаратной ревизии, полученный законным способом.
+4. Документированный способ восстановления и подтверждённая копия исходного ПО.
+5. Данные CAN только при наличии безопасного и проверяемого источника.
 
-- Only official, community-verified packages may be marked flashable.
-- SHA-256 hashes and release notes must accompany every package.
-- A checksum-only match is not proof of hardware compatibility.
-- Firmware testing must be performed on a development head unit before public release.
+Пока этих данных нет, нельзя ответственно подготовить совместимый образ или инструкцию прошивки.
 
-## Repository structure
+## Состояние проекта и порядок работы
 
-- `docs/` — compatibility and flashing documentation
-- `tools/` — validation and firmware tooling
-- `overlays/` — platform overlays and APK customization sources
-- `recovery/` — recovery instructions and scripts
-- `releases/` — release metadata, never secrets or private keys
+- [Текущее состояние и план работ](docs/СТАТУС.md)
+- [Какие данные нужны от владельца устройства](docs/СБОР-ДАННЫХ.md)
+- [Как внести вклад](CONTRIBUTING.md)
 
-## Contributing
+Сначала собираем сведения о блоке и разбираем указанную инструкцию. Далее фиксируем совместимость, сохраняем штатное ПО и готовим обратимый прототип. Публиковать прошиваемый образ можно только после испытаний на отдельном устройстве той же ревизии.
 
-Open an issue with exact hardware data and use only legally obtained original firmware, vehicle data, and open-source components. Do not upload private keys, customer dumps, credentials, or personal information.
+## Безопасность
 
-## Safety
-
-Head-unit flashing can disable vehicle functions or cause boot failure. The vehicle should remain securely supported during testing, and battery voltage should be stable. This project is for research and testing by technically qualified users.
+Непроверенная прошивка может вывести головное устройство из строя или повлиять на камеру, звук, CAN-функции и управление. Не прошивайте блок во время движения; не загружайте сюда VIN, личные данные, ключи подписи и неразрешённые к распространению образы. Не отключайте штатные защитные и диагностические функции автомобиля.

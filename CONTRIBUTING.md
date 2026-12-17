@@ -1,27 +1,22 @@
-# Contributing
+# Как внести вклад
 
-## Compatibility rule
+Все обсуждения и документы проекта — на русском языке.
 
-Do not submit or publish a firmware package unless it has been tested on the same exact head-unit hardware revision.
+## Что приложить к сообщению
 
-Include:
+- HAVAL M6: год и комплектация;
+- диагональ и фото маркировки головного устройства, если доступна;
+- версия Android, номер сборки, версия ПО/MCU и SoC;
+- скриншоты сведений о RAM и внутреннем хранилище;
+- точная ссылка/копия инструкции и описание, что именно она называет «расширением памяти»;
+- для отчёта о тесте — аппаратная ревизия, шаги, результат и способ восстановления.
 
-- Hardware model and year
-- Android build and MCU/SOC versions
-- Original firmware build
-- Partition map
-- Test vehicle model
-- Package SHA-256
-- Boot, Wi-Fi, audio, Bluetooth, camera, CAN, and recovery test results
+Перед публикацией скройте VIN, серийный номер, аккаунты и другие личные данные. Не публикуйте закрытые дампы и файлы, права на распространение которых у вас отсутствуют.
 
-## Code rule
+## Требования к изменениям
 
-Keep Android/launcher changes in documented patches and avoid committing built APKs, private signing keys, serial numbers, or customer dumps.
-
-## CAN and sensor rule
-
-Every CAN mapping must include a capture source, frame format, unit conversion, and verification procedure. Unsupported mappings must not be presented as working.
-
-## Security rule
-
-Do not add credentials or secrets. Redact VINs and other vehicle identifiers from logs and screenshots.
+- Не выдавайте неподтверждённую функцию за работающую.
+- Указывайте аппаратную ревизию и исходную версию ПО.
+- Для CAN-данных приводите источник, единицы измерения и проверку на автомобиле; не публикуйте догадки как карту сигналов.
+- Не добавляйте пароли, закрытые ключи, коммерческие APK или чужие прошивки без разрешения.
+- Любой будущий пакет должен иметь контрольную сумму, описание изменений и проверенную процедуру восстановления.
